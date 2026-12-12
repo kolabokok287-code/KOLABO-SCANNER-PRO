@@ -22,7 +22,6 @@ jobs:
 
       - name: Prepare Android SDK
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
 
       - name: Install Gradle
@@ -32,7 +31,7 @@ jobs:
 
       - name: Install Android components
         run: |
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Create Android project
         run: |
@@ -75,12 +74,12 @@ jobs:
 
           android {
               namespace 'com.kolabo.scanner'
-              compileSdk 35
+              compileSdk 34
 
               defaultConfig {
                   applicationId 'com.kolabo.scannerpro'
-                  minSdk 23
-                  targetSdk 35
+                  minSdk 24
+                  targetSdk 33
                   versionCode 1
                   versionName '1.0'
               }
@@ -91,6 +90,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <application
                   android:allowBackup="true"
+                  android:icon="@android:drawable/sym_def_app_icon"
                   android:label="KOLABO SCANNER PRO"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity
@@ -156,8 +156,12 @@ jobs:
       - name: Build APK
         run: gradle assembleDebug
 
+      - name: Check APK signature
+        run: |
+          $ANDROID_HOME/build-tools/34.0.0/apksigner verify --verbose app/build/outputs/apk/debug/app-debug.apk
+
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
-          name: KOLABO-SCANNER-PRO-APK
+          name: KOLABO-SCANNER-PRO-APK-V2
           path: app/build/outputs/apk/debug/app-debug.apk
