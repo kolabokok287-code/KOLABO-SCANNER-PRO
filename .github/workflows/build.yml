@@ -78,7 +78,7 @@ jobs:
               compileSdk 35
 
               defaultConfig {
-                  applicationId 'com.kolabo.scanner'
+                  applicationId 'com.kolabo.scannerpro'
                   minSdk 23
                   targetSdk 35
                   versionCode 1
@@ -94,7 +94,7 @@ jobs:
                   android:label="KOLABO SCANNER PRO"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity
-                      android:name=".MainActivity"
+                      android:name="com.kolabo.scanner.MainActivity"
                       android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
